@@ -8,51 +8,40 @@
 </head>
 <body>
 
-  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">🏠 Cozy Home</a>
-      <button class="menu-btn" onclick="toggleMenu()">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" class="active">Contact</a></li>
-        <li><a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav>
+    <a href="index.html" class="logo">Cozy Home</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+  </nav>
 
-  <section class="section contact">
+  <div class="container">
     <h1>Contact Us</h1>
-    <p>Have a question? Send us a message and we will reply as soon as possible.</p>
 
-    <form id="contact-form">
-      <label for="name">Name</label>
-      <input type="text" id="name" placeholder="Your name">
+    <form onsubmit="return sendMessage()">
+      <label>Name</label>
+      <input type="text" id="name">
 
-      <label for="email">Email</label>
-      <input type="text" id="email" placeholder="you@example.com">
+      <label>Email</label>
+      <input type="text" id="email">
 
-      <label for="msg">Message</label>
-      <textarea id="msg" rows="5" placeholder="Write your message..."></textarea>
+      <label>Message</label>
+      <textarea id="message" rows="5"></textarea>
 
-      <p id="form-error" class="error"></p>
-
-      <button type="submit" class="btn">Send Message</button>
+      <button type="submit">Send</button>
     </form>
 
-    <div class="contact-info">
-      <p>📍 Main Street 10, Prishtina</p>
-      <p>📞 +383 44 000 000</p>
-      <p>✉️ info@cozyhome.com</p>
-    </div>
-  </section>
+    <p>Phone: +383 44 000 000</p>
+    <p>Email: info@cozyhome.com</p>
+  </div>
 
   <footer>
-    <p>&copy; 2026 Cozy Home. All rights reserved.</p>
+    <p>&copy; 2026 Cozy Home</p>
   </footer>
-
-  <div id="message" class="message"></div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>

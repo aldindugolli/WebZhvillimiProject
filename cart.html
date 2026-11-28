@@ -8,37 +8,27 @@
 </head>
 <body>
 
-  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">🏠 Cozy Home</a>
-      <button class="menu-btn" onclick="toggleMenu()">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="cart.html" class="active">🛒 Cart (<span id="cart-count">0</span>)</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <section class="section cart">
-    <h1>Shopping Cart</h1>
-
-    <!-- Cart items are added here with JavaScript -->
-    <div id="cart-items"></div>
-
-    <div class="cart-summary">
-      <p>Total: <strong id="cart-total">€0.00</strong></p>
-      <button class="btn" onclick="checkout()">Checkout</button>
+  <nav>
+    <a href="index.html" class="logo">Cozy Home</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
     </div>
-  </section>
+  </nav>
+
+  <div class="container">
+    <h1>Shopping Cart</h1>
+    <div id="cart-items"></div>
+    <h3>Total: <span id="total">0</span> €</h3>
+    <button onclick="checkout()">Checkout</button>
+  </div>
 
   <footer>
-    <p>&copy; 2026 Cozy Home. All rights reserved.</p>
+    <p>&copy; 2026 Cozy Home</p>
   </footer>
-
-  <div id="message" class="message"></div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>

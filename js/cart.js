@@ -1,82 +1,50 @@
-// Code for the Cart page: show the cart, change quantity, remove items, checkout
-
+// Show the products that are in the cart
 function showCart() {
-  var cart = getCart();
-  var cartBox = document.getElementById("cart-items");
-  var totalBox = document.getElementById("cart-total");
+  let cart = getCart();
+  let html = "";
+  let total = 0;
 
-  if (cart.length == 0) {
-    cartBox.innerHTML = '<p class="empty">Your cart is empty. <a href="products.html">Go shopping!</a></p>';
-    totalBox.textContent = "€0.00";
-    return;
-  }
-
-  var html = "";
-  var total = 0;
-
-  for (var i = 0; i < cart.length; i++) {
-    var product = findProduct(cart[i].id);
-    var quantity = cart[i].quantity;
-    var subtotal = product.price * quantity;
-    total = total + subtotal;
-
-    html = html +
-      '<div class="cart-item">' +
-        '<span class="cart-icon">' + product.icon + "</span>" +
-        '<span class="cart-name">' + product.name + "</span>" +
-        '<div class="quantity">' +
-          '<button onclick="changeQuantity(' + product.id + ', -1)">-</button>' +
-          "<span>" + quantity + "</span>" +
-          '<button onclick="changeQuantity(' + product.id + ', 1)">+</button>' +
-        "</div>" +
-        '<span class="cart-price">€' + subtotal.toFixed(2) + "</span>" +
-        '<button class="remove" onclick="removeItem(' + product.id + ')">✕</button>' +
-      "</div>";
-  }
-
-  cartBox.innerHTML = html;
-  totalBox.textContent = "€" + total.toFixed(2);
-}
-
-// Add or remove 1 from the quantity
-function changeQuantity(productId, change) {
-  var cart = getCart();
-  for (var i = 0; i < cart.length; i++) {
-    if (cart[i].id == productId) {
-      cart[i].quantity = cart[i].quantity + change;
-      if (cart[i].quantity <= 0) {
-        cart.splice(i, 1); // remove the item if quantity is 0
+  for (let i = 0; i < cart.length; i++) {
+    for (let j = 0; j < products.length; j++) {
+      if (products[j].id == cart[i]) {
+        let product = products[j];
+        total += product.price;
+        html += `
+          <div class="cart-item">
+            <span>${product.icon} ${product.name}</span>
+            <span>${product.price} €</span>
+            <button onclick="removeItem(${i})">Remove</button>
+          </div>
+        `;
       }
-      break;
     }
   }
+
+  if (cart.length == 0) {
+    html = "<p>Your cart is empty.</p>";
+  }
+
+  document.getElementById("cart-items").innerHTML = html;
+  document.getElementById("total").innerHTML = total;
+}
+
+// Remove one product from the cart
+function removeItem(index) {
+  let cart = getCart();
+  cart.splice(index, 1);
   saveCart(cart);
   showCart();
 }
 
-// Remove an item completely
-function removeItem(productId) {
-  var cart = getCart();
-  var newCart = [];
-  for (var i = 0; i < cart.length; i++) {
-    if (cart[i].id != productId) {
-      newCart.push(cart[i]);
-    }
-  }
-  saveCart(newCart);
-  showCart();
-}
-
-// Fake checkout: empty the cart and show a thank you message
+// Buy everything in the cart
 function checkout() {
-  var cart = getCart();
-  if (cart.length == 0) {
-    showMessage("Your cart is empty!");
+  if (getCart().length == 0) {
+    alert("Your cart is empty!");
     return;
   }
   saveCart([]);
   showCart();
-  showMessage("Thank you for your order!");
+  alert("Thank you for your order!");
 }
 
 showCart();

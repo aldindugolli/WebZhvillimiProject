@@ -8,29 +8,24 @@
 </head>
 <body>
 
-  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">🏠 Cozy Home</a>
-      <button class="menu-btn" onclick="toggleMenu()">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html" class="active">Products</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav>
+    <a href="index.html" class="logo">Cozy Home</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+  </nav>
 
-  <section class="section">
+  <div class="container">
     <h1>Our Products</h1>
 
-    <!-- Search, filter and sort -->
     <div class="filters">
-      <input type="text" id="search" placeholder="Search products...">
-
-      <select id="category">
-        <option value="all">All Categories</option>
+      <input type="text" id="search" placeholder="Search..." onkeyup="showProducts()">
+      <select id="category" onchange="showProducts()">
+        <option value="all">All</option>
         <option value="vases">Vases</option>
         <option value="candles">Candles</option>
         <option value="plants">Plants</option>
@@ -38,24 +33,14 @@
         <option value="lighting">Lighting</option>
         <option value="textiles">Textiles</option>
       </select>
-
-      <select id="sort">
-        <option value="default">Sort by</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-        <option value="name">Name: A to Z</option>
-      </select>
     </div>
 
-    <!-- Products are added here with JavaScript -->
-    <div class="product-grid" id="product-list"></div>
-  </section>
+    <div class="products" id="product-list"></div>
+  </div>
 
   <footer>
-    <p>&copy; 2026 Cozy Home. All rights reserved.</p>
+    <p>&copy; 2026 Cozy Home</p>
   </footer>
-
-  <div id="message" class="message"></div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
