@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Home - Home Decorations</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation menu -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">🏠 Cozy Home</a>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero section -->
+  <section class="hero">
+    <h1>Make Your Home Beautiful</h1>
+    <p>Find vases, candles, lamps, plants and much more for every room.</p>
+    <a href="products.html" class="btn">Shop Now</a>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <h2>Shop by Category</h2>
+    <div class="categories">
+      <div class="category">🏺<p>Vases</p></div>
+      <div class="category">🕯️<p>Candles</p></div>
+      <div class="category">🪴<p>Plants</p></div>
+      <div class="category">🖼️<p>Wall Decor</p></div>
+      <div class="category">💡<p>Lighting</p></div>
+      <div class="category">🛋️<p>Textiles</p></div>
+    </div>
+  </section>
+
+  <!-- Featured products (added with JavaScript) -->
+  <section class="section">
+    <h2>Featured Products</h2>
+    <div class="product-grid" id="featured"></div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section features">
+    <div class="feature">
+      <h3>🚚 Free Delivery</h3>
+      <p>On all orders over €50.</p>
+    </div>
+    <div class="feature">
+      <h3>↩️ Easy Returns</h3>
+      <p>Return any product within 30 days.</p>
+    </div>
+    <div class="feature">
+      <h3>⭐ Top Quality</h3>
+      <p>Products chosen carefully for you.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Cozy Home. All rights reserved.</p>
+  </footer>
+
+  <div id="message" class="message"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Show the first 4 products as featured
+    var html = "";
+    for (var i = 0; i < 4; i++) {
+      html = html + createProductCard(products[i]);
+    }
+    document.getElementById("featured").innerHTML = html;
+  </script>
+</body>
+</html>
