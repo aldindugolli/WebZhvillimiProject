@@ -20,7 +20,7 @@ function showCart() {
     }
   }
 
-  if (cart.length == 0) {
+  if (html == "") {
     html = "<p>Your cart is empty.</p>";
   }
 

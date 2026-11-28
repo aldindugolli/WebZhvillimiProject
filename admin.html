@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Cozy Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">🏠 Cozy Home</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="admin.html">Admin</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <p>Total products: <strong id="product-count">0</strong></p>
+
+    <form id="product-form" onsubmit="return addProduct()">
+      <h2>Add Product</h2>
+      <label>Name</label>
+      <input type="text" id="name">
+
+      <label>Category</label>
+      <select id="category">
+        <option value="">-- Choose --</option>
+        <option value="vases">Vases</option>
+        <option value="candles">Candles</option>
+        <option value="plants">Plants</option>
+        <option value="wall">Wall Decor</option>
+        <option value="lighting">Lighting</option>
+        <option value="textiles">Textiles</option>
+      </select>
+
+      <label>Price (€)</label>
+      <input type="number" id="price">
+
+      <label>Icon (emoji, optional)</label>
+      <input type="text" id="icon">
+
+      <p id="error" class="error"></p>
+      <button type="submit">Add Product</button>
+    </form>
+
+    <h2>All Products</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Icon</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="product-table"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Cozy Home - Home Decorations</p>
+    <p>
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="reviews.html">Reviews</a>
+    </p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

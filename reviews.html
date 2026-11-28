@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews - Cozy Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">🏠 Cozy Home</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="admin.html">Admin</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Customer Reviews</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Rating</th>
+          <th>Comment</th>
+        </tr>
+      </thead>
+      <tbody id="review-table"></tbody>
+    </table>
+
+    <form id="review-form" onsubmit="return addReview()">
+      <h2>Leave a Review</h2>
+      <label>Name</label>
+      <input type="text" id="name">
+
+      <label>Rating</label>
+      <select id="rating">
+        <option value="">-- Choose --</option>
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Very good</option>
+        <option value="3">3 - Good</option>
+        <option value="2">2 - Bad</option>
+        <option value="1">1 - Very bad</option>
+      </select>
+
+      <label>Comment</label>
+      <textarea id="comment" rows="4"></textarea>
+
+      <p id="error" class="error"></p>
+      <button type="submit">Send Review</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Cozy Home - Home Decorations</p>
+    <p>
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="reviews.html">Reviews</a>
+    </p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

@@ -5,41 +5,42 @@ body {
   color: #333;
 }
 
-/* Menu */
-nav {
+h1, h2 {
+  color: #5a3e2b;
+}
+
+a {
+  color: #a0673f;
+}
+
+/* Header */
+header {
   background-color: #5a3e2b;
   padding: 15px 30px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-nav a {
+header a {
   color: white;
   text-decoration: none;
-  margin-left: 20px;
-}
-
-nav a:hover {
-  color: #f0c89a;
 }
 
 .logo {
   font-size: 22px;
   font-weight: bold;
-  margin-left: 0;
 }
 
-/* Banner */
-.banner {
-  background-color: #c9a27e;
-  color: white;
-  text-align: center;
-  padding: 80px 20px;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
-.banner h1 {
-  font-size: 40px;
-  margin: 0;
+nav a:hover {
+  color: #f0c89a;
 }
 
 /* Page content */
@@ -47,10 +48,6 @@ nav a:hover {
   width: 80%;
   margin: auto;
   padding: 30px 0;
-}
-
-h1, h2 {
-  color: #5a3e2b;
 }
 
 /* Buttons */
@@ -67,6 +64,27 @@ button, .button {
 
 button:hover, .button:hover {
   background-color: #7d4f2f;
+}
+
+/* Image slider */
+.slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #f3ebe1;
+  padding: 20px;
+}
+
+.slider img {
+  width: 70%;
+  border-radius: 8px;
+}
+
+.about-image {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 8px;
 }
 
 /* Products */
@@ -97,6 +115,8 @@ button:hover, .button:hover {
 
 /* Search and filter */
 .filters {
+  display: flex;
+  gap: 10px;
   margin-bottom: 20px;
 }
 
@@ -116,12 +136,43 @@ button:hover, .button:hover {
   align-items: center;
 }
 
-/* Contact form */
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  margin: 20px 0;
+}
+
+th {
+  background-color: #a0673f;
+  color: white;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f3ec;
+}
+
+/* Forms */
 form {
   background-color: white;
   padding: 20px;
   width: 400px;
   border-radius: 8px;
+  box-shadow: 0 2px 5px #ccc;
+  margin: 20px 0;
+}
+
+.forms {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
 }
 
 label {
@@ -129,11 +180,21 @@ label {
   margin-top: 10px;
 }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   padding: 8px;
   margin: 5px 0 10px 0;
   box-sizing: border-box;
+  font-size: 15px;
+}
+
+.error {
+  color: red;
+}
+
+.hint {
+  font-size: 13px;
+  color: #777;
 }
 
 /* Footer */
@@ -144,18 +205,34 @@ footer {
   padding: 15px;
 }
 
+footer a {
+  color: #f0c89a;
+}
+
 /* Small screens (phones) */
 @media (max-width: 600px) {
-  nav {
+  header {
     flex-direction: column;
+    gap: 10px;
   }
 
-  nav a {
-    display: block;
-    margin: 5px 0;
+  nav {
+    justify-content: center;
+  }
+
+  .container {
+    width: 90%;
   }
 
   .card, form {
     width: 100%;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .slider img {
+    width: 85%;
   }
 }

@@ -8,40 +8,48 @@
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="logo">Cozy Home</a>
-    <div>
+  <header>
+    <a href="index.html" class="logo">🏠 Cozy Home</a>
+    <nav>
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
+      <a href="reviews.html">Reviews</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    </div>
-  </nav>
+      <a href="login.html">Login</a>
+      <a href="admin.html">Admin</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
 
-  <div class="banner">
-    <h1>Make Your Home Beautiful</h1>
-    <p>Vases, candles, lamps, plants and more.</p>
-    <a href="products.html" class="button">Shop Now</a>
+  <!-- Image slider -->
+  <div class="slider">
+    <button onclick="prevSlide()">&#10094;</button>
+    <img id="slide" src="images/slide1.svg" alt="Home decorations">
+    <button onclick="nextSlide()">&#10095;</button>
   </div>
 
   <div class="container">
+    <h1>Make Your Home Beautiful</h1>
+    <p>Find vases, candles, lamps, plants and much more for every room.</p>
+    <a href="products.html" class="button">Shop Now</a>
+
     <h2>Featured Products</h2>
     <div class="products" id="featured"></div>
   </div>
 
   <footer>
-    <p>&copy; 2026 Cozy Home</p>
+    <p>&copy; 2026 Cozy Home - Home Decorations</p>
+    <p>
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="reviews.html">Reviews</a>
+    </p>
   </footer>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    let html = "";
-    for (let i = 0; i < 4; i++) {
-      html += productCard(products[i]);
-    }
-    document.getElementById("featured").innerHTML = html;
-  </script>
+  <script src="js/slider.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

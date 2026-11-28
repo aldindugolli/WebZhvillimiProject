@@ -8,30 +8,38 @@
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="logo">Cozy Home</a>
-    <div>
+  <header>
+    <a href="index.html" class="logo">🏠 Cozy Home</a>
+    <nav>
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
+      <a href="reviews.html">Reviews</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    </div>
-  </nav>
+      <a href="login.html">Login</a>
+      <a href="admin.html">Admin</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
 
   <div class="container">
     <h1>Contact Us</h1>
+    <p>Have a question? Send us a message.</p>
 
-    <form onsubmit="return sendMessage()">
+    <form id="contact-form" onsubmit="return sendMessage()">
       <label>Name</label>
       <input type="text" id="name">
 
       <label>Email</label>
       <input type="text" id="email">
 
+      <label>Subject</label>
+      <input type="text" id="subject">
+
       <label>Message</label>
       <textarea id="message" rows="5"></textarea>
 
+      <p id="error" class="error"></p>
       <button type="submit">Send</button>
     </form>
 
@@ -40,7 +48,12 @@
   </div>
 
   <footer>
-    <p>&copy; 2026 Cozy Home</p>
+    <p>&copy; 2026 Cozy Home - Home Decorations</p>
+    <p>
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="reviews.html">Reviews</a>
+    </p>
   </footer>
 
   <script src="js/data.js"></script>

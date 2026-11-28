@@ -13,3 +13,13 @@ let products = [
   { id: 11, name: "Glass Vase", category: "vases", price: 17, icon: "🫙" },
   { id: 12, name: "String Lights", category: "lighting", price: 15, icon: "✨" }
 ];
+
+// If the admin has changed the products, use the saved list
+if (localStorage.getItem("products") != null) {
+  products = JSON.parse(localStorage.getItem("products"));
+}
+
+// Save the products (used by the admin page)
+function saveProducts() {
+  localStorage.setItem("products", JSON.stringify(products));
+}
